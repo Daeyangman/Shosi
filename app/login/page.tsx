@@ -19,7 +19,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           <li><b className="num">2</b><span>받은 메일의 링크를 눌러요</span></li>
           <li><b className="num">3</b><span>내 검사로 돌아와요</span></li>
         </ol>
-        <p className="small" style={{ marginTop: 20 }}>로그인 없이도 <Link href="/check">검사</Link>할 수 있어요. 저장과 공유만 로그인이 필요해요.</p>
+        <p className="small" style={{ marginTop: 20 }}>로그인 없이도 <Link href="/check">검사</Link>하고 링크로 공유할 수 있어요. 로그인하면 내 검사를 한곳에서 볼 수 있어요.</p>
       </div></div>
     </section>
   );
