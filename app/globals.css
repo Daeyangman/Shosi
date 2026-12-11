@@ -283,3 +283,42 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 
 /* Supabase 연결 전 공개 미리보기 안내 */
 .preview-bar { background: var(--surface); color: var(--ink-2); font-size: 13px; line-height: 1.45; padding: 8px 0; border-bottom: 1px solid var(--line) }
+
+/* ---------- 나머지 화면 (목록·로그인·내 검사·문서·오류) ---------- */
+.segment .cnt { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--ink-3) }
+.segment a[aria-current=true] .cnt { color: var(--ink-2) }
+.callout-bad { border-left-color: var(--fail); color: var(--ink) }
+.callout-warn { border-left-color: var(--cond); color: var(--ink) }
+.linkbtn-bad { color: var(--fail) }
+.steps { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--line-2) }
+.steps li { padding: 12px 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-2) }
+.steps li + li { padding-left: 12px; border-left: 1px solid var(--line) }
+.steps b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.04em; color: var(--ink); margin-bottom: 4px }
+.sent { margin-top: 28px; padding-top: 14px; border-top: 2px solid var(--ink) }
+.sent .eyebrow { margin: 0 }
+.sent-to { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 0; word-break: break-all }
+.stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.stats-3 > div:nth-child(even) { padding-left: 0; border-left: 0 }
+.stats-3 > div + div { padding-left: 14px; border-left: 1px solid var(--line) }
+.mlist { list-style: none; margin: 8px 0 0; padding: 0 }
+.mlist li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.mlist h3 { margin: 0 0 3px; font-size: 15px; line-height: 1.4; font-weight: 600 }
+.mlist h3 a { text-decoration: none } .mlist h3 a:hover { text-decoration: underline }
+.mact { display: flex; gap: 16px; margin-top: 8px; font-size: 13px }
+.mact .linkbtn { font-size: 13px }
+.acct { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line) }
+.acct b { display: block; font-size: 13px; font-weight: 600; color: var(--ink-3) }
+.acct span { font-size: 15px; word-break: break-all }
+.leave { padding: 14px 0; border-bottom: 1px solid var(--line) }
+.leave summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2) }
+.leave[open] summary { margin-bottom: 4px }
+.toc { margin: 24px 0 8px; border-top: 2px solid var(--line-2); border-bottom: 1px solid var(--line); padding: 10px 0 12px }
+.toc ol { margin: 0; padding-left: 1.6em; columns: 2; column-gap: 24px; font-size: 14px; line-height: 1.9 }
+.toc a { color: var(--ink-2); text-decoration: none } .toc a:hover { color: var(--ink); text-decoration: underline }
+.lsec { scroll-margin-top: 70px }
+.prose .lsec h2 { padding-top: 14px; border-top: 1px solid var(--line) }
+.prose .sect-h h2 { margin: 0 }
+.nf-sheet .big { color: var(--ink-3) }
+.worst .x-mild { color: var(--ink) }
+.worst .src a { color: inherit }
+@media (max-width: 420px) { .toc ol { columns: 1 } }

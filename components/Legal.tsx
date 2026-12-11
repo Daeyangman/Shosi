@@ -1,11 +1,22 @@
 import type { Sec } from "@/lib/legal";
-import { IAlert } from "./Icons";
+import { OPERATOR } from "@/lib/legal";
 export function LegalDoc({ title, secs }: { title: string; secs: Sec[] }) {
+  const draft = OPERATOR.effective.startsWith("[");
   return (
-    <section className="band" style={{ paddingTop: 28 }}><div className="wrap prose">
-      <div className="callout" style={{ background: "var(--cond-soft)", color: "var(--cond)" }}><IAlert /><span><b>법률 검토 필요 초안이에요.</b> 출시 전에 운영자 정보([ ] 표시)를 채우고 전문가 검토를 받아 주세요.</span></div>
-      <h1 className="h2" style={{ marginTop: 20 }}>{title}</h1>
-      {secs.map((s) => <div key={s.h}><h2>{s.h}</h2>{s.p.map((p) => <p key={p}>{p}</p>)}</div>)}
-    </div></section>
+    <section className="band" style={{ paddingTop: 28 }}><div className="wrap"><div className="prose">
+      <span className="eyebrow">쇼시 {title}</span>
+      <h1 className="h2">{title}</h1>
+      <p className="small" style={{ marginTop: 8 }}>{draft ? "시행일 미정 · 법률 검토 전 초안" : `${OPERATOR.effective}부터 시행`}</p>
+      {draft ? <p className="callout callout-warn" style={{ marginTop: 16 }}>정식 운영 전에 운영자 정보([ ]로 표시한 곳)를 채우고 전문가 검토를 받을 초안이에요.</p> : null}
+      <nav className="toc" aria-label="목차">
+        <ol>{secs.map((s, i) => <li key={s.h}><a href={`#s${i + 1}`}>{s.h.replace(/^(제\d+조|\d+\.)\s*/, "")}</a></li>)}</ol>
+      </nav>
+      {secs.map((s, i) => (
+        <div key={s.h} id={`s${i + 1}`} className="lsec">
+          <h2>{s.h}</h2>
+          {s.p.map((p) => <p key={p}>{p}</p>)}
+        </div>
+      ))}
+    </div></div></section>
   );
 }
