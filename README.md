@@ -35,7 +35,7 @@ npm run preview              # Cloudflare Workers 런타임(workerd)으로 로�
 
 | 이름 | 필수 | 어디에 넣나 | 설명 |
 | --- | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | 예 | 빌드 변수 | 공개 주소. 예: `https://shoshi.kr` |
+| `NEXT_PUBLIC_SITE_URL` | 예 | 빌드 변수 | 공개 주소. 예: `https://shosi.app` |
 | `NEXT_PUBLIC_SUPABASE_URL` | 예 | 빌드 변수 | Supabase Project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | 예 | 빌드 변수 | Supabase anon(public) 키 |
 | `SUPABASE_SERVICE_ROLE_KEY` | 예 | 비밀(Secret) | 서버에서만 씀. 모든 저장은 서버를 거쳐요 |
@@ -53,8 +53,9 @@ npm run preview              # Cloudflare Workers 런타임(workerd)으로 로�
 코드는 이 저장소에 올라가 있어요. Cloudflare가 배포할 브랜치는 `claude/project-thread-6pk23w`예요. `main`으로 옮기고 싶으면 GitHub에서 기본 브랜치를 바꾸거나 이 브랜치를 `main`으로 합친 뒤, Cloudflare의 Production branch도 같이 바꿔요.
 
 ### 지금 공개된 주소
-- https://shoshi.ha862531.workers.dev (Cloudflare Workers, 무료 플랜)
-- Cloudflare 빌드 변수: `NEXT_PUBLIC_SITE_URL=https://shoshi.ha862531.workers.dev`
+- https://shosi.app (Cloudflare Workers, 무료 플랜. `www.shosi.app`은 shosi.app으로 넘어가요)
+- 예비 주소: https://shoshi.ha862531.workers.dev
+- Cloudflare 빌드 변수: `NEXT_PUBLIC_SITE_URL=https://shosi.app`
 - Supabase 프로젝트 `shoshi`(서울 리전)를 만들고 `supabase/migrations` 세 파일을 적용했어요. 빌드 변수에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`(publishable 키)를 넣었어요.
 - 남은 일: Cloudflare 런타임 비밀값 `SUPABASE_SERVICE_ROLE_KEY`, Supabase Auth의 Site URL·Redirect URL, 로그인 메일용 SMTP 설정.
 
@@ -91,7 +92,7 @@ npm run preview              # Cloudflare Workers 런타임(workerd)으로 로�
 
 ### 5. 도메인 (5분, 선택)
 1. 도메인을 Cloudflare에 연결해요(Cloudflare Registrar에서 사거나 네임서버를 옮겨요).
-2. Worker **Settings > Domains & Routes > Add > Custom domain**에서 `shoshi.kr` 같은 주소를 추가해요.
+2. Worker **Settings > Domains & Routes > Add > Custom domain**에서 `shosi.app`, `www.shosi.app`처럼 주소를 추가해요.
 3. `NEXT_PUBLIC_SITE_URL` 빌드 변수와 Supabase Site URL·Redirect URL을 새 주소로 바꾸고 다시 배포해요.
 
 ### 6. 확장 프로그램 (선택)
