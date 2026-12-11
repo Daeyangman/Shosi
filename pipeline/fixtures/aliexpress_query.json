@@ -1,0 +1,5 @@
+{"aliexpress_affiliate_product_query_response":{"resp_result":{"result":{"products":{"product":[
+ {"product_id":1000000001,"product_title":"[TEST] USB-C 고속 충전기 65W GaN","target_sale_price":"18900","evaluate_rate":"97.8%","lastest_volume":5400,"promotion_link":"https://example.invalid/p1","first_level_category_name":"Consumer Electronics"},
+ {"product_id":1000000002,"product_title":"[TEST] 어린이 물안경 캐릭터","target_sale_price":"4300","evaluate_rate":"91.0%","lastest_volume":820,"promotion_link":"https://example.invalid/p2","first_level_category_name":"Sports"},
+ {"product_id":1000000003,"product_title":"[TEST] 실리콘 주방 정리함 3종","target_sale_price":"7900","evaluate_rate":"96.4%","lastest_volume":2100,"promotion_link":"https://example.invalid/p3","first_level_category_name":"Home & Garden"}
+]}}}}}

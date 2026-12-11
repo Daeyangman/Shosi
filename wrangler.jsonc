@@ -1,0 +1,20 @@
+// Cloudflare Workers 설정 (OpenNext). 배포는 GitHub 저장소를 Workers Builds에 연결하는 방식을 기본으로 해요.
+// 비밀 값(SUPABASE_SERVICE_ROLE_KEY 등)은 여기에 적지 말고 대시보드 Settings > Variables and Secrets 에 넣으세요.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shoshi",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "shoshi" }
+  ],
+  "observability": { "enabled": true },
+  "vars": {
+    "SHOSHI_MODEL": "claude-haiku-5-5"
+  }
+}
