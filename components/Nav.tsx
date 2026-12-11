@@ -16,9 +16,7 @@ export function TabBar() {
   return (
     <nav className="tabbar" aria-label="하단 메뉴">
       {items.map(([h, t, I]) => (
-        <Link key={h} href={h} className={h === "/check" ? "cta" : undefined} aria-current={cur(path, h) ? "page" : undefined}>
-          {h === "/check" ? <span className="dot"><I /></span> : <I />}<span>{t}</span>
-        </Link>
+        <Link key={h} href={h} aria-current={cur(path, h) ? "page" : undefined}><I /><span>{t}</span></Link>
       ))}
     </nav>
   );

@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { IShare, IExternal, IFlag, ICopy } from "@/components/Icons";
 import { useToast } from "@/components/Client";
 import { track } from "@/components/track";
 import { REPORT_REASONS } from "@/lib/validate";
@@ -32,12 +31,12 @@ export function ResultActions({ slug, title, total, verdict, url }: { slug: stri
   return (
     <>
       <div className="actions" style={{ marginTop: 18 }}>
-        <button className="btn btn-primary" onClick={share}><IShare width={18} />공유하기</button>
-        <Link className="btn btn-ghost" href="/check"><ICopy width={18} />다른 상품</Link>
-        {url ? <a className="btn btn-tag wide" href={url} target="_blank" rel="noopener noreferrer nofollow">판매 페이지로 가기<IExternal width={18} /></a> : null}
+        <button className="btn btn-primary" onClick={share}>공유하기</button>
+        <Link className="btn btn-ghost" href="/check">다른 상품 검사</Link>
+        {url ? <a className="btn btn-ghost wide" href={url} target="_blank" rel="noopener noreferrer nofollow">판매 페이지 열기</a> : null}
       </div>
-      <p className="small" style={{ textAlign: "center", margin: "12px 0 0" }}>
-        <button className="linkbtn" onClick={() => dlg.current?.showModal()}><IFlag width={14} style={{ display: "inline", verticalAlign: "-2px" }} /> 잘못된 정보 신고</button>
+      <p className="small" style={{ margin: "12px 0 0" }}>
+        <button className="linkbtn" onClick={() => dlg.current?.showModal()}>잘못된 정보 신고</button>
       </p>
       <dialog ref={dlg} className="panel" style={{ maxWidth: 440, width: "calc(100% - 32px)", border: 0, padding: 24, color: "var(--ink)", background: "var(--bg)" }} aria-labelledby="rep-h">
         <form onSubmit={report} className="grid">

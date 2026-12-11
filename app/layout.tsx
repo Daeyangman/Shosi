@@ -45,13 +45,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Link href="/" className="brand" aria-label="쇼시 홈"><LogoMark /><span>쇼시</span></Link>
               <TopNav />
               <div className="top-right">
-                {viewer?.isAdmin ? <Link className="btn btn-ghost btn-sm" href="/admin">관리</Link> : null}
-                {viewer ? <Link className="btn btn-ghost btn-sm" href="/me">내 검사</Link> : <Link className="btn btn-ghost btn-sm" href="/login">로그인</Link>}
+                {viewer?.isAdmin ? <Link href="/admin">관리</Link> : null}
+                {viewer ? <Link href="/me">내 검사</Link> : <Link href="/login">로그인</Link>}
                 <Link className="btn btn-primary btn-sm desk-only" href="/check">검사하기</Link>
               </div>
             </div>
           </header>
-          {canStore() ? null : <div className="preview-bar" role="status"><div className="wrap">미리보기 버전이에요. 점수 계산과 공공 검사 결과는 바로 쓸 수 있고, 로그인과 검사표 저장·공유는 준비 중이에요.</div></div>}
+          {canStore() ? null : <div className="preview-bar" role="status"><div className="wrap">지금은 점수 계산과 공공 검사 결과만 열려 있어요. 로그인과 검사표 저장·공유는 곧 열어요.</div></div>}
           <main id="main">{children}</main>
           <footer className="foot">
             <div className="wrap">

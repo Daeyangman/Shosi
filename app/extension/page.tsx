@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Bookmarklet } from "./Bookmarklet";
-import { IPuzzle, IShare } from "@/components/Icons";
 export const metadata: Metadata = { title: "크롬 확장과 공유", description: "보고 있는 상품 페이지에서 버튼 한 번으로 쇼시 검사를 시작해요." };
 export default function Ext() {
   return (
@@ -9,17 +8,17 @@ export default function Ext() {
       <p className="lead">버튼을 누른 그 순간 화면에 있는 평점·후기만 읽어서 검사 화면에 채워요. 쇼시 서버로는 아무것도 보내지 않고, 검사 화면에서 저장을 눌러야 보내져요.</p>
       <div className="grid-3" style={{ marginTop: 28 }}>
         <div className="panel">
-          <IPuzzle style={{ width: 28, height: 28 }} /><h2 className="h3" style={{ marginTop: 12 }}>크롬 확장</h2>
-          <p className="muted">상품 페이지에서 노란 쇼시 아이콘을 누르면 새 탭에 검사 화면이 열려요. 권한은 '누른 탭 읽기' 하나뿐이에요.</p>
+          <h2 className="h3">크롬 확장</h2>
+          <p className="muted">상품 페이지에서 쇼시 아이콘을 누르면 새 탭에 검사 화면이 열려요. 권한은 '누른 탭 읽기' 하나뿐이에요.</p>
           <p className="small">크롬 웹 스토어 등록 전이에요. 지금은 개발자 모드로 설치할 수 있어요: 확장 프로그램 관리 → 개발자 모드 켜기 → 압축해제된 확장 프로그램을 로드 → extension/dist 폴더 선택.</p>
         </div>
         <div className="panel">
           <h2 className="h3">북마크 버튼 (PC 어디서나)</h2>
-          <p className="muted">아래 노란 버튼을 북마크바로 끌어다 놓으세요. 상품 페이지에서 그 북마크를 누르면 돼요.</p>
+          <p className="muted">아래 "쇼시로 검사" 버튼을 북마크바로 끌어다 놓으세요. 상품 페이지에서 그 북마크를 누르면 돼요.</p>
           <Bookmarklet />
         </div>
         <div className="panel">
-          <IShare style={{ width: 28, height: 28 }} /><h2 className="h3" style={{ marginTop: 12 }}>휴대폰에서</h2>
+          <h2 className="h3">휴대폰에서</h2>
           <p className="muted">쇼시를 홈 화면에 추가하면, 쇼핑 앱의 공유 버튼에서 쇼시를 골라 링크를 바로 보낼 수 있어요(안드로이드). 아이폰은 링크를 복사해 검사 화면에 붙여 넣으세요.</p>
         </div>
       </div>

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Tag } from "@/components/Tag";
-import { IInfo, IAlert } from "@/components/Icons";
 import { getCheck } from "@/lib/repo";
 import { CATS, PUBLIC, RISK_LABEL, ROUND, KC_RELEVANT } from "@/lib/categories";
 import { DEFECTS, DEFECT_KEYS } from "@/lib/reviews";
@@ -52,17 +51,17 @@ export default async function Result({ params }: P) {
         <div>
           <Tag title={c.title} total={c.total} verdict={c.verdict} parts={c.parts} platform={c.platform} cat={`${CATS[c.cat]} · 위험 ${RISK_LABEL[c.level]}`} date={ago(c.created_at)} no={c.slug.slice(0, 6).toUpperCase()} thin={c.thin} animate />
           <div className="mob-only" style={{ marginTop: 20 }}>
-            <h2 className="h3" style={{ fontSize: 22 }}>왜 {c.total}점인가요</h2>
-            {reasons.length ? <ul style={{ margin: "8px 0 0", paddingLeft: 20, color: "var(--ink-2)" }}>{reasons.slice(0, 2).map((r) => <li key={r}>{r}</li>)}</ul> : <p className="muted" style={{ margin: "6px 0 0" }}>평판, 후기, 카테고리 안전 기준을 모두 넘었어요.</p>}
+            <h2 className="h2">왜 {c.total}점인가요</h2>
+            {reasons.length ? <ol className="reasons">{reasons.slice(0, 3).map((r) => <li key={r}>{r}</li>)}</ol> : <p className="muted" style={{ margin: "8px 0 0" }}>평판, 후기, 카테고리 안전 기준을 모두 넘었어요.</p>}
           </div>
           <Suspense fallback={null}><ResultActions slug={c.slug} title={c.title} total={c.total} verdict={c.verdict} url={c.url} /></Suspense>
         </div>
 
-        <div className="grid" style={{ gap: 20 }}>
+        <div className="grid" style={{ gap: 36 }}>
           <div className="desk-blk">
             <p className="small" style={{ margin: 0 }}>{c.platform} · {ago(c.created_at)} 검사</p>
             <h1 className="h2" style={{ marginTop: 6 }}>왜 {c.total}점인가요</h1>
-            {reasons.length ? <ul className="lead" style={{ paddingLeft: 22 }}>{reasons.map((r) => <li key={r} style={{ marginTop: 4 }}>{r}</li>)}</ul> : <p className="lead">{HEAD[c.verdict]}. 평판, 후기, 카테고리 안전 기준을 모두 넘었어요.</p>}
+            {reasons.length ? <ol className="reasons">{reasons.map((r) => <li key={r}>{r}</li>)}</ol> : <p className="lead">{HEAD[c.verdict]}. 평판, 후기, 카테고리 안전 기준을 모두 넘었어요.</p>}
           </div>
 
           <div className="panel">
@@ -86,15 +85,15 @@ export default async function Result({ params }: P) {
                 {c.reviews.summary ? <p className="muted" style={{ margin: "14px 0 0" }}>{c.reviews.summary}</p> : null}
                 <p className="small" style={{ margin: "10px 0 0" }}>{c.reviews.method === "claude" ? "후기 문장을 읽고 센 숫자예요." : "낱말로 센 숫자라 '냄새 안 나요'도 셀 수 있어요."} 후기 원문은 저장하지 않았어요.</p>
               </>
-            ) : <div className="callout" style={{ marginTop: 12 }}><IInfo /><span>후기를 넣지 않아서 후기 결함 점수가 0점이에요. 다시 검사하면 점수가 크게 오를 수 있어요.</span></div>}
+            ) : <p className="callout" style={{ marginTop: 12 }}>후기를 넣지 않아서 후기 결함 점수가 0점이에요. 다시 검사하면 점수가 크게 오를 수 있어요.</p>}
           </div>
 
           <div className="panel">
             <h2 className="h3">{CATS[c.cat]} 공공 검사 결과</h2>
             {findings.length ? (
-              <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "grid", gap: 10 }}>
+              <ul className="finds">
                 {findings.slice(0, 5).map((f, i) => (
-                  <li key={i} style={{ display: "flex", gap: 10 }}><IAlert style={{ width: 18, flex: "none", color: "var(--fail)", marginTop: 3 }} /><span><b>{f.item}</b> · {f.what}{f.x ? <b className="num" style={{ color: "var(--fail)" }}> 기준의 {f.x}배</b> : null}<br /><span className="small">{ROUND[f.round]?.agency} {ROUND[f.round]?.date}{ROUND[f.round]?.sources?.[0] ? <> · <a href={ROUND[f.round].sources[0].url} target="_blank" rel="noopener noreferrer">{ROUND[f.round].sources[0].name}</a></> : null}</span></span></li>
+                  <li key={i}><span><b>{f.item}</b> · {f.what}{f.x ? <b className="num x"> 기준의 {f.x}배</b> : null}<br /><span className="small">{ROUND[f.round]?.agency} {ROUND[f.round]?.date}{ROUND[f.round]?.sources?.[0] ? <> · <a href={ROUND[f.round].sources[0].url} target="_blank" rel="noopener noreferrer">{ROUND[f.round].sources[0].name}</a></> : null}</span></span></li>
                 ))}
               </ul>
             ) : <p className="muted" style={{ margin: "8px 0 0" }}>공개된 서울시 검사에서 이 카테고리의 부적합 사례는 아직 없어요.</p>}

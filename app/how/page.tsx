@@ -15,15 +15,18 @@ export default function How() {
       <div className="wrap">
         <h1 className="h2">점수는 이렇게 매겨요</h1>
         <p className="lead">100점 만점에 네 가지를 더해요. 80점이 넘어도 후기 결함이나 안전 점수가 낮으면 통과가 아니에요.</p>
-        <div className="grid-3" style={{ marginTop: 24 }}>
-          {ROWS.map(([a, b, c]) => <div key={a} className="panel"><div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}><h2 className="h3">{a}</h2><b className="num" style={{ fontSize: 22 }}>{b}</b></div><p className="muted" style={{ margin: "8px 0 0" }}>{c}</p></div>)}
-        </div>
-        <div className="grid-3" style={{ marginTop: 16 }}>
-          <div className="panel" style={{ borderColor: "var(--pass)" }}><span className="v v-통과">통과</span><p className="muted" style={{ margin: "8px 0 0" }}>80점 이상, 후기 결함 20점 이상, 안전 10점 이상</p></div>
-          <div className="panel" style={{ borderColor: "var(--cond)" }}><span className="v v-조건부">조건부</span><p className="muted" style={{ margin: "8px 0 0" }}>60점 이상이지만 통과 조건 중 하나가 모자라요</p></div>
-          <div className="panel" style={{ borderColor: "var(--fail)" }}><span className="v v-제외">제외</span><p className="muted" style={{ margin: "8px 0 0" }}>60점 미만이거나 리콜·판매 차단 목록과 일치해요</p></div>
-        </div>
-        <details className="panel-soft" style={{ marginTop: 24 }}>
+        <table className="parts-tbl" style={{ marginTop: 24, maxWidth: 720 }}>
+          <tbody>{ROWS.map(([a, b, c]) => <tr key={a}><td>{a}</td><td>{c}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+        <h2 className="h3" style={{ marginTop: 36, paddingBottom: 10, borderBottom: "2px solid var(--line-2)", maxWidth: 720 }}>판정</h2>
+        <table className="parts-tbl" style={{ maxWidth: 720 }}>
+          <tbody>
+            <tr><td><span className="v v-통과">통과</span></td><td>80점 이상, 후기 결함 20점 이상, 안전 10점 이상</td><td></td></tr>
+            <tr><td><span className="v v-조건부">조건부</span></td><td>60점 이상이지만 통과 조건 중 하나가 모자라요</td><td></td></tr>
+            <tr><td><span className="v v-제외">제외</span></td><td>60점 미만이거나 리콜·판매 차단 목록과 일치해요</td><td></td></tr>
+          </tbody>
+        </table>
+        <details className="panel-soft" style={{ marginTop: 32, maxWidth: 720 }}>
           <summary style={{ cursor: "pointer", fontWeight: 700 }}>계산식 전체 보기</summary>
           <pre className="scroll" style={{ whiteSpace: "pre", fontSize: 13.5, lineHeight: 1.7, margin: "12px 0 0" }}>{FORMULA}</pre>
         </details>
