@@ -49,7 +49,7 @@ export default async function Result({ params }: P) {
     <section className="band" style={{ paddingTop: 28 }}>
       <div className="wrap resgrid">
         <div>
-          <Tag title={c.title} total={c.total} verdict={c.verdict} parts={c.parts} platform={c.platform} cat={`${CATS[c.cat]} · 위험 ${RISK_LABEL[c.level]}`} date={ago(c.created_at)} no={c.slug.slice(0, 6).toUpperCase()} thin={c.thin} animate />
+          <Tag title={c.title} total={c.total} verdict={c.verdict} parts={c.parts} platform={c.platform} catKey={c.cat} cat={`${CATS[c.cat]} · 위험 ${RISK_LABEL[c.level]}`} date={ago(c.created_at)} no={c.slug.slice(0, 6).toUpperCase()} thin={c.thin} animate />
           <div className="mob-only" style={{ marginTop: 20 }}>
             <h2 className="h2">왜 {c.total}점인가요</h2>
             {reasons.length ? <ol className="reasons">{reasons.slice(0, 3).map((r) => <li key={r}>{r}</li>)}</ol> : <p className="muted" style={{ margin: "8px 0 0" }}>평판, 후기, 카테고리 안전 기준을 모두 넘었어요.</p>}

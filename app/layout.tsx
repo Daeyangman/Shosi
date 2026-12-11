@@ -8,6 +8,14 @@ import { Boot, ToastProvider } from "@/components/Client";
 import { env } from "@/lib/env";
 import { getViewer } from "@/lib/supabase/server";
 import { canStore } from "@/lib/repo";
+import { connection } from "next/server";
+import { Suspense } from "react";
+
+/** 저장 키는 실행 중에만 보여서, 빌드 때 굳지 않도록 요청마다 확인해요. */
+async function PreviewBar() {
+  await connection();
+  return canStore() ? null : <div className="preview-bar" role="status"><div className="wrap">지금은 점수 계산과 공공 검사 결과만 열려 있어요. 로그인과 검사표 저장·공유는 곧 열어요.</div></div>;
+}
 
 const pre = localFont({
   src: [
@@ -51,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
           </header>
-          {canStore() ? null : <div className="preview-bar" role="status"><div className="wrap">지금은 점수 계산과 공공 검사 결과만 열려 있어요. 로그인과 검사표 저장·공유는 곧 열어요.</div></div>}
+          <Suspense fallback={null}><PreviewBar /></Suspense>
           <main id="main">{children}</main>
           <footer className="foot">
             <div className="wrap">

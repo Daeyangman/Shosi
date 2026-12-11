@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { CHINA_SHARE, CATS, PUBLIC, RISK, RISK_LABEL, ROUND, TOTAL_FAILED, TOTAL_TESTED, CAT_KEYS } from "@/lib/categories";
+import Link from "next/link";
+import { Art, artFor } from "@/components/Art";
+import { CHINA_SHARE, CATS, PUBLIC, RISK, RISK_LABEL, ROUND, TOTAL_FAILED, TOTAL_TESTED, CAT_KEYS, isCat } from "@/lib/categories";
 
 export const metadata: Metadata = { title: "공공 검사 결과", description: "서울시와 한국소비자원이 공개한 해외 직구 상품 안전검사 결과를 카테고리별로 모았어요." };
 const ym = (d: string) => `${d.slice(0, 4)}.${d.slice(5, 7)}`;
 
-export default function Radar() {
+export default async function Radar({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
+  const sp = await searchParams;
+  const pick = isCat(sp.c) ? sp.c : null;
   const cats = CAT_KEYS.filter((c) => c !== "other").sort((a, b) => RISK[b].maxX - RISK[a].maxX || RISK[b].n - RISK[a].n);
   const maxX = Math.max(...cats.map((c) => RISK[c].maxX), 1);
   const kca = PUBLIC.recalls_kca_2024;
-  const rows = [...PUBLIC.findings].sort((a, b) => (b.x || 0) - (a.x || 0));
+  const rows = [...PUBLIC.findings].filter((f) => !pick || f.cat === pick).sort((a, b) => (b.x || 0) - (a.x || 0));
+  const withFind = cats.filter((c) => RISK[c].n);
   const rounds = [...PUBLIC.rounds].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
@@ -44,12 +49,17 @@ export default function Radar() {
 
       <section className="band" aria-labelledby="case-h">
         <div className="wrap">
-          <div className="sec-h"><h2 id="case-h" className="h3">공개된 부적합 사례 {rows.length}건</h2></div>
-          <ol className="worst">
+          <div className="sec-h"><h2 id="case-h" className="h3">{pick ? `${CATS[pick]} 부적합 사례 ${rows.length}건` : `공개된 부적합 사례 ${rows.length}건`}</h2></div>
+          <nav className="chips" aria-label="종류로 거르기">
+            <Link href="/radar#case-h" aria-current={!pick ? "true" : undefined}>전체 {PUBLIC.findings.length}</Link>
+            {withFind.map((c) => <Link key={c} href={`/radar?c=${c}#case-h`} aria-current={pick === c ? "true" : undefined}>{CATS[c]} {RISK[c].n}</Link>)}
+          </nav>
+          <ol className="worst with-art">
             {rows.map((f, i) => {
               const r = ROUND[f.round]; const src = r?.sources?.[0];
               return (
                 <li key={i}>
+                  <Art k={artFor(f.item, f.cat)} cat={f.cat} />
                   <div>
                     <div className="it">{f.item}</div>
                     <div className="wh">{f.what}</div>

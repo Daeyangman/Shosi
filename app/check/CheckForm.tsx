@@ -154,7 +154,7 @@ export function CheckForm({ initialUrl, initialTitle, risk, findings, canSave = 
       </div>
 
       <aside className="checkside" aria-label="실시간 검사표">
-        <Tag title={f.title} total={s.total} verdict={s.verdict} parts={s.parts} platform={plat.name || undefined} cat={`${CATS[cat]} · 위험 ${RISK_LABEL[level]}`} thin={s.thin} live />
+        <Tag title={f.title} total={s.total} verdict={s.verdict} parts={s.parts} platform={plat.name || undefined} catKey={cat} cat={`${CATS[cat]} · 위험 ${RISK_LABEL[level]}`} thin={s.thin} live />
         {error ? <p className="err" role="alert" style={{ marginTop: 16 }}>{error}</p> : null}
         {canSave ? <button className="btn btn-primary btn-block" type="submit" style={{ marginTop: 18 }} disabled={busy} aria-busy={busy}>{busy ? "검사표 만드는 중…" : "검사표 저장하고 공유하기"}</button>
           : <p className="callout" style={{ marginTop: 16 }} role="note">점수는 입력하는 대로 바로 계산돼요. 검사표 저장·공유 링크는 곧 열려요.</p>}

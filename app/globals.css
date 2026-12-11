@@ -1,12 +1,15 @@
-/* 쇼시 화면 원칙 (2026-12 개편)
-   - 소비자 보고서처럼: 흰 바탕, 거의 검은 글자, 얇은 선으로 나누고 그림자·둥근 카드·파스텔 상자는 쓰지 않아요.
+/* 쇼시 화면 원칙 (2026-12 개편, 12-12 그림 추가)
+   - 소비자 보고서 + 상품 꼬리표: 따뜻한 종이색 바탕, 거의 검은 글자, 자료는 얇은 선으로 나눠요.
+   - 상품은 쇼시가 그린 그림(components/Art.tsx)으로 보여 줘요. 그림 칸만 둥글고(14px) 종류별 색을 써요.
+   - 기준 초과는 빨간 도장(.stamp)으로 찍어요.
    - 브랜드 색 노랑(#FFD400)은 로고와 강조 밑줄에만 써요. 판정 색(통과·조건부·제외)은 판정에만 써요.
    - 숫자가 주인공이에요. 점수·배수·건수는 크고 굵게, 설명은 작고 회색으로.
    - 모서리는 4~6px, 버튼은 각진 사각형, 아이콘은 꼭 필요한 곳(하단 탭)에만. */
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #111111);
+  --bg: light-dark(#fbf9f4, #111111);
+  --paper: light-dark(#ffffff, #181818);
   --ink: light-dark(#141414, #f2f2ee);
   --ink-2: light-dark(#4b4b48, #bdbdb7);
   --ink-3: light-dark(#7a7a75, #8d8d87);
@@ -324,3 +327,63 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 @media (max-width: 420px) { .toc ol { columns: 1 } }
 .nf-sheet .sheet-score { border-bottom: 0; padding-bottom: 0 }
 .prose .toc + .lsec h2 { border-top: 0; padding-top: 0 }
+
+/* ---------- 그림·첫 화면 (12-12) ---------- */
+.art { display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; position: relative }
+.art svg { width: 100%; height: 100%; padding: 12% }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .art { filter: saturate(.85) brightness(.92) } }
+.display { font-size: clamp(38px, 7vw, 64px); line-height: 1.08; letter-spacing: -.045em; font-weight: 800; margin: 0 }
+.home-hero { padding: clamp(24px, 4vw, 56px) 0 clamp(32px, 4vw, 64px) }
+.hero2 { display: grid; gap: 28px; align-items: center }
+@media (min-width: 900px) { .hero2 { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px } }
+.feature { position: relative; display: grid; text-decoration: none; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 18px; padding: 12px; box-shadow: 6px 6px 0 var(--ink); transition: transform .15s var(--ease), box-shadow .15s var(--ease) }
+.feature:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink) }
+.feature-art { border-radius: 12px; aspect-ratio: 4 / 3 }
+.feature-art svg { padding: 8% 22% }
+.feature-body { display: grid; gap: 2px; padding: 14px 6px 4px }
+.feature-body b { font-size: 22px; letter-spacing: -.03em; line-height: 1.25 }
+.tagline { font-size: 13px; font-weight: 700; color: var(--fail) }
+.stamp { position: absolute; top: 22px; right: 22px; display: grid; justify-items: center; background: var(--fail); color: #fff; border-radius: 12px; padding: 8px 14px 9px; transform: rotate(4deg); box-shadow: 0 0 0 3px var(--paper) }
+.stamp small { font-size: 12px; font-weight: 700; opacity: .9 }
+.stamp b { font-size: clamp(30px, 5vw, 40px); line-height: 1; font-weight: 800; letter-spacing: -.04em }
+.shelf { list-style: none; margin: 16px 0 0; padding: 2px 2px 10px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(158px, 46%); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px }
+.shelf::-webkit-scrollbar { display: none }
+.shelf li { scroll-snap-align: start }
+@media (min-width: 900px) { .shelf { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0 } }
+.pc { position: relative; display: grid; gap: 3px; text-decoration: none }
+.pc .art { margin-bottom: 8px; transition: transform .2s var(--ease) }
+.pc:hover .art { transform: translateY(-3px) }
+.pc-x { position: absolute; top: 8px; left: 8px; background: var(--fail); color: #fff; font-weight: 800; font-size: 17px; letter-spacing: -.03em; line-height: 1; border-radius: 8px; padding: 5px 8px 6px; display: grid }
+.pc-x small { font-size: 10px; font-weight: 700; opacity: .9; letter-spacing: 0; margin-bottom: 2px }
+.pc-t { font-size: 15px; line-height: 1.35; letter-spacing: -.02em }
+.pc-w { font-size: 13px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
+.pc-s { font-size: 12px; color: var(--ink-3) }
+.cats { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+@media (min-width: 900px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px } }
+.cat { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px }
+.cat:hover { border-color: var(--ink) }
+.cat .art { border-radius: 10px }
+.cat .art svg { padding: 8% }
+.cat b { display: block; font-size: 15px; line-height: 1.3; letter-spacing: -.02em }
+.cat small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px }
+.numband { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--ink); color: var(--bg); border-radius: 18px; overflow: hidden }
+@media (min-width: 900px) { .numband { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.numband > div { padding: 20px 18px }
+.numband > div + div { box-shadow: -1px 0 0 color-mix(in srgb, var(--bg) 18%, transparent) }
+@media (max-width: 899px) { .numband > div:nth-child(n+3) { box-shadow: 0 -1px 0 color-mix(in srgb, var(--bg) 18%, transparent) } .numband > div:nth-child(4) { box-shadow: -1px 0 0 color-mix(in srgb, var(--bg) 18%, transparent), 0 -1px 0 color-mix(in srgb, var(--bg) 18%, transparent) } }
+.numband b { display: block; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.04em; line-height: 1.05; color: var(--tag) }
+.numband b.hot { color: #ff6b6b }
+.numband span { display: block; font-size: 13px; line-height: 1.4; margin-top: 6px; opacity: .8 }
+/* 목록형에 그림 붙이기 */
+.worst.with-art li { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center }
+.worst.with-art li::before { display: none }
+.worst.with-art .art { border-radius: 10px }
+.worst.with-art .art svg { padding: 8% }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 14px 0 4px; margin-inline: -20px; padding-inline: 20px }
+.chips::-webkit-scrollbar { display: none }
+.chips a { flex: none; text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); white-space: nowrap }
+.chips a[aria-current=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.sheet-id { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; margin: 10px 0 14px }
+.sheet-id .sheet-title { margin: 0 }
+.sheet-id .art { border-radius: 10px }
+.sheet-id .art svg { padding: 8% }

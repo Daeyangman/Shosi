@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/ScoreChip";
+import { Art, artFor, CAT_ART } from "@/components/Art";
 import { CHINA_SHARE, CATS, PUBLIC, RISK, ROUND, TOTAL_FAILED, TOTAL_TESTED, type CatKey } from "@/lib/categories";
 import { listPublic } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
 
 const kca = PUBLIC.recalls_kca_2024;
-const worst = PUBLIC.findings.filter((f) => f.x).sort((a, b) => (b.x || 0) - (a.x || 0)).slice(0, 5);
+const ranked = PUBLIC.findings.filter((f) => f.x).sort((a, b) => (b.x || 0) - (a.x || 0));
+const hero = ranked[0];
+const worst = ranked.slice(1, 9);
 const ym = (d: string) => `${d.slice(0, 4)}.${d.slice(5, 7)}`;
-const riskCats = (Object.keys(CATS) as CatKey[]).filter((c) => RISK[c].maxX).sort((a, b) => RISK[b].maxX - RISK[a].maxX).slice(0, 6);
-const maxX = Math.max(...riskCats.map((c) => RISK[c].maxX), 1);
+const roundLabel = (id: string) => (ROUND[id] ? `${ROUND[id].agency} ${ym(ROUND[id].date)} 검사` : "공공 검사");
+const firstWhat = (s: string) => s.split(",")[0].replace(/\s*최대.*$/, "").replace(/\s*[\d.]+배$/, "").trim();
+const BROWSE: CatKey[] = ["kids_school", "kids_water", "kids_shoes", "cosmetics", "kitchen", "kids_toy", "kids_apparel", "apparel"];
 const PARTS = [
   ["평판", "평점과 후기 수. 후기가 적으면 평점이 높아도 덜 믿어요.", 35],
   ["후기 결함", "냄새·파손·마감·발열을 말한 후기의 비율", 35],
@@ -21,68 +25,83 @@ export default async function Home() {
   const recent = await listPublic({ limit: 6 }).catch(() => []);
   return (
     <>
-      <section className="band">
-        <div className="wrap hero">
-          <div>
+      <section className="home-hero">
+        <div className="wrap hero2">
+          <div className="hero2-copy">
             <span className="eyebrow">알리·테무·쉬인 직구 검사</span>
-            <h1 className="h1">이 상품, 사도 될까요?</h1>
+            <h1 className="display">이 상품,<br />사도 될까요?</h1>
             <p className="lead">상품 링크를 붙여 넣으면 서울시·한국소비자원 검사 결과와 구매 후기로 100점 만점 점수를 매겨요.</p>
-            <form action="/check" method="get" className="urlbox" style={{ marginTop: 24, maxWidth: 560 }} role="search">
+            <form action="/check" method="get" className="urlbox" style={{ marginTop: 22, maxWidth: 560 }} role="search">
               <label className="sr" htmlFor="home-url">상품 링크</label>
-              <input id="home-url" name="url" type="url" inputMode="url" placeholder="https://ko.aliexpress.com/item/…" autoComplete="off" />
+              <input id="home-url" name="url" type="url" inputMode="url" placeholder="상품 링크 붙여 넣기" autoComplete="off" />
               <button className="btn btn-primary" type="submit">검사</button>
             </form>
             <p className="small" style={{ marginTop: 10 }}>로그인 없이 쓸 수 있어요. 붙여 넣은 후기 원문은 저장하지 않아요.</p>
           </div>
-          <div>
-            <div className="stats">
-              <div><b className="num">{TOTAL_TESTED}</b><span>서울시가 사서 검사한 직구 상품</span></div>
-              <div><b className="num" style={{ color: "var(--fail)" }}>{TOTAL_FAILED}</b><span>그중 기준 초과·부적합</span></div>
-              <div><b className="num">{kca.blocked.toLocaleString("ko-KR")}</b><span>2024년 소비자원 판매 차단</span></div>
-              <div><b className="num">{CHINA_SHARE}%</b><span>차단 상품 중 중국산</span></div>
-            </div>
-            <p className="small" style={{ margin: "8px 0 0" }}>서울시 2024~2026년 {PUBLIC.rounds.length}차례 검사, 한국소비자원 2024년 실적</p>
-          </div>
+
+          {hero && (
+            <Link href="/radar" className="feature" aria-label={`${hero.item}, ${firstWhat(hero.what)} 기준의 ${hero.x}배. 공공 검사 결과 보기`}>
+              <Art k={artFor(hero.item, hero.cat)} cat={hero.cat} className="feature-art" />
+              <span className="stamp"><small>{firstWhat(hero.what)} 기준의</small><b className="num">{(hero.x || 0).toLocaleString("ko-KR")}배</b></span>
+              <span className="feature-body">
+                <span className="tagline">{roundLabel(hero.round)}에서 걸린 상품</span>
+                <b>{hero.item}</b>
+                <span className="small">알리·테무·쉬인에서 실제로 팔리던 상품이에요</span>
+              </span>
+            </Link>
+          )}
         </div>
       </section>
 
       <section className="band" aria-labelledby="worst-h">
         <div className="wrap">
-          <div className="sec-h"><h2 id="worst-h" className="h2">기준을 가장 크게 넘은 상품</h2><Link href="/radar">{PUBLIC.findings.length}건 모두 보기</Link></div>
-          <ol className="worst">
+          <div className="sec-h"><h2 id="worst-h" className="h2">이런 상품이 걸렸어요</h2><Link href="/radar">{PUBLIC.findings.length}건 모두 보기</Link></div>
+          <ul className="shelf" aria-label="기준을 크게 넘은 상품">
             {worst.map((f, i) => (
               <li key={i}>
-                <div>
-                  <div className="it">{f.item}</div>
-                  <div className="wh">{f.what}</div>
-                  <div className="src">{ROUND[f.round] ? `${ROUND[f.round].agency} ${ym(ROUND[f.round].date)} 발표` : CATS[f.cat]} · {CATS[f.cat]}</div>
-                </div>
-                <div className="x num"><small>기준의</small>{(f.x || 0).toLocaleString("ko-KR")}배</div>
+                <Link href={`/radar?c=${f.cat}#case-h`} className="pc">
+                  <Art k={artFor(f.item, f.cat)} cat={f.cat} />
+                  <span className="pc-x num"><small>기준의</small>{(f.x || 0).toLocaleString("ko-KR")}배</span>
+                  <b className="pc-t">{f.item}</b>
+                  <span className="pc-w">{firstWhat(f.what)}</span>
+                  <span className="pc-s">{roundLabel(f.round)}</span>
+                </Link>
               </li>
             ))}
-          </ol>
-          <p className="sec-note">모두 알리·테무·쉬인에서 실제로 팔리던 상품이에요. 같은 종류를 검사하면 안전 점수가 낮게 나와요.</p>
+          </ul>
         </div>
       </section>
 
       <section className="band" aria-labelledby="cat-h">
         <div className="wrap">
-          <div className="sec-h"><h2 id="cat-h" className="h2">종류별로 보면</h2><Link href="/radar">전체 표</Link></div>
-          <div className="bars bars-wide">
-            {riskCats.map((c) => (
-              <div key={c}>
-                <span>{CATS[c]}</span>
-                <span className="t"><i className={RISK[c].level === "high" ? "hot" : ""} style={{ width: `${(Math.log10(RISK[c].maxX + 1) / Math.log10(maxX + 1)) * 100}%` }} /></span>
-                <em className="num">{RISK[c].maxX.toLocaleString("ko-KR")}배</em>
-              </div>
+          <div className="sec-h"><h2 id="cat-h" className="h2">종류별로 찾아보기</h2><Link href="/radar">전체 표</Link></div>
+          <ul className="cats">
+            {BROWSE.map((c) => (
+              <li key={c}>
+                <Link href={`/radar?c=${c}#case-h`} className="cat">
+                  <Art k={CAT_ART[c]} cat={c} />
+                  <span><b>{CATS[c]}</b><small className="num">{RISK[c].n ? `${RISK[c].n}건 적발${RISK[c].maxX ? ` · 최대 ${RISK[c].maxX.toLocaleString("ko-KR")}배` : ""}` : "공개된 적발 없음"}</small></span>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="numband">
+            <div><b className="num">{TOTAL_TESTED}</b><span>서울시가 직접 사서 검사한 직구 상품</span></div>
+            <div><b className="num hot">{TOTAL_FAILED}</b><span>그중 기준 초과·부적합</span></div>
+            <div><b className="num">{kca.blocked.toLocaleString("ko-KR")}</b><span>2024년 소비자원 판매 차단</span></div>
+            <div><b className="num">{CHINA_SHARE}%</b><span>차단 상품 중 중국산</span></div>
           </div>
-          <p className="sec-note">종류마다 기준을 가장 크게 넘은 배수예요. 어린이 용품이 위쪽을 차지해요.</p>
+          <p className="small" style={{ margin: "10px 0 0" }}>서울시 2024~2026년 {PUBLIC.rounds.length}차례 검사, 한국소비자원 2024년 실적</p>
         </div>
       </section>
 
       <section className="band" aria-labelledby="how-h">
-        <div className="wrap" style={{ maxWidth: 720, marginInline: 0 }}>
+        <div className="wrap" style={{ maxWidth: 760 }}>
           <div className="sec-h"><h2 id="how-h" className="h2">점수는 네 가지를 더해요</h2><Link href="/how">계산식</Link></div>
           <table className="parts-tbl">
             <tbody>{PARTS.map(([a, b, n]) => <tr key={a}><td>{a}</td><td>{b}</td><td>{n}점</td></tr>)}</tbody>
