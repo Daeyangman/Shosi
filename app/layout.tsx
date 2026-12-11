@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <div className="wrap">
               <nav aria-label="안내">
                 <Link href="/how">점수 기준</Link><Link href="/radar">공공 검사 결과</Link><Link href="/extension">크롬 확장</Link>
-                <Link href="/terms">이용약관</Link><Link href="/privacy"><b>개인정보처리방침</b></Link><Link href="/report">신고·삭제 요청</Link>
+                <Link href="/terms">이용약관</Link><Link href="/privacy"><b>개인정보처리방침</b></Link><Link href="/report">신고·삭제 요청</Link><Link href="/credits">사진 출처</Link>
               </nav>
               <p style={{ margin: 0 }}>쇼시는 판매자가 아니에요. 공개된 정보로 계산한 참고 점수이며 상품의 안전을 보증하지 않아요.</p>
             </div>

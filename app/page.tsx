@@ -41,12 +41,12 @@ export default async function Home() {
 
           {hero && (
             <Link href="/radar" className="feature" aria-label={`${hero.item}, ${firstWhat(hero.what)} 기준의 ${hero.x}배. 공공 검사 결과 보기`}>
-              <Art k={artFor(hero.item, hero.cat)} cat={hero.cat} className="feature-art" />
+              <Art k={artFor(hero.item, hero.cat)} cat={hero.cat} className="feature-art" w={960} h={640} />
               <span className="stamp"><small>{firstWhat(hero.what)} 기준의</small><b className="num">{(hero.x || 0).toLocaleString("ko-KR")}배</b></span>
               <span className="feature-body">
                 <span className="tagline">{roundLabel(hero.round)}에서 걸린 상품</span>
                 <b>{hero.item}</b>
-                <span className="small">알리·테무·쉬인에서 실제로 팔리던 상품이에요</span>
+                <span className="small">알리·테무·쉬인에서 팔리던 상품이에요. 사진은 같은 종류의 예시예요.</span>
               </span>
             </Link>
           )}
@@ -56,11 +56,12 @@ export default async function Home() {
       <section className="band" aria-labelledby="worst-h">
         <div className="wrap">
           <div className="sec-h"><h2 id="worst-h" className="h2">이런 상품이 걸렸어요</h2><Link href="/radar">{PUBLIC.findings.length}건 모두 보기</Link></div>
+          <p className="small photo-note">사진은 같은 종류 상품의 예시예요. 검사에서 걸린 그 상품의 사진은 아니에요.</p>
           <ul className="shelf" aria-label="기준을 크게 넘은 상품">
             {worst.map((f, i) => (
               <li key={i}>
                 <Link href={`/radar?c=${f.cat}#case-h`} className="pc">
-                  <Art k={artFor(f.item, f.cat)} cat={f.cat} />
+                  <Art k={artFor(f.item, f.cat)} cat={f.cat} w={360} />
                   <span className="pc-x num"><small>기준의</small>{(f.x || 0).toLocaleString("ko-KR")}배</span>
                   <b className="pc-t">{f.item}</b>
                   <span className="pc-w">{firstWhat(f.what)}</span>
@@ -79,7 +80,7 @@ export default async function Home() {
             {BROWSE.map((c) => (
               <li key={c}>
                 <Link href={`/radar?c=${c}#case-h`} className="cat">
-                  <Art k={CAT_ART[c]} cat={c} />
+                  <Art k={CAT_ART[c]} cat={c} w={160} />
                   <span><b>{CATS[c]}</b><small className="num">{RISK[c].n ? `${RISK[c].n}건 적발${RISK[c].maxX ? ` · 최대 ${RISK[c].maxX.toLocaleString("ko-KR")}배` : ""}` : "공개된 적발 없음"}</small></span>
                 </Link>
               </li>

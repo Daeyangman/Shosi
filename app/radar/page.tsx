@@ -54,12 +54,13 @@ export default async function Radar({ searchParams }: { searchParams: Promise<{ 
             <Link href="/radar#case-h" aria-current={!pick ? "true" : undefined}>전체 {PUBLIC.findings.length}</Link>
             {withFind.map((c) => <Link key={c} href={`/radar?c=${c}#case-h`} aria-current={pick === c ? "true" : undefined}>{CATS[c]} {RISK[c].n}</Link>)}
           </nav>
+          <p className="small photo-note">사진은 같은 종류 상품의 예시예요. 검사에서 걸린 그 상품의 사진은 아니에요.</p>
           <ol className="worst with-art">
             {rows.map((f, i) => {
               const r = ROUND[f.round]; const src = r?.sources?.[0];
               return (
                 <li key={i}>
-                  <Art k={artFor(f.item, f.cat)} cat={f.cat} />
+                  <Art k={artFor(f.item, f.cat)} cat={f.cat} w={160} />
                   <div>
                     <div className="it">{f.item}</div>
                     <div className="wh">{f.what}</div>

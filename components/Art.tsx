@@ -1,8 +1,10 @@
-/* 쇼시 상품 그림
-   - 공공 검사 보도자료의 사진은 저작권 표시("all rights reserved")가 있어 쓰지 않고, 쇼시가 직접 그린 그림만 써요.
+/* 쇼시 상품 사진·그림
+   - 화면에는 lib/photos.ts의 실사 예시 사진(Unsplash 무료 라이선스)을 먼저 써요. 사진이 없는 종류만 아래 그림으로 그려요.
+   - 공공 검사 보도자료의 사진은 저작권 표시("all rights reserved")가 있어 쓰지 않아요.
    - 모든 그림은 120×120 칸, 검은 선(2.6) + 평평한 색. 배경 칸 색은 종류(CatKey)마다 정해져 있어요.
    - 출처와 사용 조건은 docs/IMAGES.md에 적어 두었어요. */
 import type { CatKey } from "@/lib/categories";
+import { PHOTOS, photoUrl } from "@/lib/photos";
 
 const K = "#141414";
 const S = { stroke: K, strokeWidth: 2.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
@@ -214,8 +216,17 @@ function Draw({ k }: { k: ArtKey }) {
   }
 }
 
-/** 상품 그림 한 칸. 배경색은 종류 색. */
-export function Art({ k, cat, label, className = "" }: { k: ArtKey; cat: CatKey; label?: string; className?: string }) {
+/** 상품 사진 한 칸. 같은 종류 상품의 실사 예시 사진을 쓰고, 사진이 없는 종류만 그림으로 그려요. */
+export function Art({ k, cat, label, className = "", w = 400, h }: { k: ArtKey; cat: CatKey; label?: string; className?: string; w?: number; h?: number }) {
+  const p = PHOTOS[k] ?? PHOTOS[CAT_ART[cat]];
+  if (p) {
+    const hh = h ?? w;
+    return (
+      <span className={`art photo ${className}`} style={{ background: CAT_BG[cat] }}>
+        <img src={photoUrl(p, w, hh)} srcSet={`${photoUrl(p, w, hh)} 1x, ${photoUrl(p, w * 2, hh * 2)} 2x`} alt={label ?? ""} loading="lazy" decoding="async" width={w} height={hh} />
+      </span>
+    );
+  }
   return (
     <span className={`art ${className}`} style={{ background: CAT_BG[cat] }} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <svg viewBox="0 0 120 120"><Draw k={k} /></svg>

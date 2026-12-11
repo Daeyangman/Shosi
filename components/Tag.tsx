@@ -14,7 +14,7 @@ export function Tag(p: TagProps) {
   return (
     <article className="sheet" aria-label={`쇼시 검사 결과 ${p.total}점, ${p.verdict}`}>
       <div className="sheet-head"><span>쇼시 검사표{p.no ? ` No.${p.no}` : ""}</span><span>{p.platform || "직구 상품"}</span></div>
-      {p.catKey ? <div className="sheet-id"><Art k={artFor(p.title || "", p.catKey)} cat={p.catKey} /><h2 className="sheet-title">{p.title || "상품 이름"}</h2></div> : <h2 className="sheet-title">{p.title || "상품 이름"}</h2>}
+      {p.catKey ? <div className="sheet-id"><Art k={artFor(p.title || "", p.catKey)} cat={p.catKey} w={160} /><h2 className="sheet-title">{p.title || "상품 이름"}</h2></div> : <h2 className="sheet-title">{p.title || "상품 이름"}</h2>}
       <div className="sheet-score">
         <div className="big num" aria-live={p.live ? "polite" : undefined}>{p.total}<small>점</small></div>
         <div className={`sheet-verdict sv-${p.verdict}`}><b>{p.verdict}</b><span>{SAY[p.verdict]}</span></div>

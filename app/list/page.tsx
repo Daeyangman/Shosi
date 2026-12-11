@@ -51,10 +51,11 @@ export default async function List({ searchParams }: { searchParams: Promise<{ v
       <section className="band" aria-labelledby="flag-h">
         <div className="wrap">
           <div className="sec-h"><h2 id="flag-h" className="h3">공공 검사에서 걸린 상품</h2><Link href="/radar">{PUBLIC.findings.length}건 모두 보기</Link></div>
+          <p className="small photo-note">사진은 같은 종류 상품의 예시예요. 검사에서 걸린 그 상품의 사진은 아니에요.</p>
           <ol className="worst with-art">
             {flagged.map((f, i) => (
               <li key={i}>
-                <Art k={artFor(f.item, f.cat)} cat={f.cat} />
+                <Art k={artFor(f.item, f.cat)} cat={f.cat} w={160} />
                 <div>
                   <div className="it">{f.item}</div>
                   <div className="wh">{f.what}</div>
