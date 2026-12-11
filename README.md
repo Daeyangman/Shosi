@@ -52,6 +52,11 @@ npm run preview              # Cloudflare Workers 런타임(workerd)으로 로�
 ### 1. GitHub (완료)
 코드는 이 저장소에 올라가 있어요. Cloudflare가 배포할 브랜치는 `claude/project-thread-6pk23w`예요. `main`으로 옮기고 싶으면 GitHub에서 기본 브랜치를 바꾸거나 이 브랜치를 `main`으로 합친 뒤, Cloudflare의 Production branch도 같이 바꿔요.
 
+### 지금 공개된 주소
+- https://shoshi.ha862531.workers.dev (Cloudflare Workers, 무료 플랜)
+- Cloudflare 빌드 변수: `NEXT_PUBLIC_SITE_URL=https://shoshi.ha862531.workers.dev`
+- Supabase를 연결하기 전이라 점수 계산과 공공 검사 결과만 쓸 수 있고, 로그인과 검사표 저장·공유는 '준비 중'으로 보여요.
+
 ### 2. Supabase (10분)
 1. supabase.com에서 새 프로젝트를 만들어요. 지역은 **Northeast Asia (Seoul)** 권장.
 2. **SQL Editor**에서 `supabase/migrations/0001_init.sql`, `0002_retention.sql`을 순서대로 붙여 넣고 실행해요.
