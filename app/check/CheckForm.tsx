@@ -11,7 +11,7 @@ import { score } from "@/lib/score";
 import { platformOf } from "@/lib/platform";
 import { track } from "@/components/track";
 
-type Props = { initialUrl: string; initialTitle: string; risk: Record<CatKey, { level: RiskLevel; n: number; maxX: number }>; findings: Record<string, string[]> };
+type Props = { initialUrl: string; initialTitle: string; risk: Record<CatKey, { level: RiskLevel; n: number; maxX: number }>; findings: Record<string, string[]>; canSave?: boolean };
 const num = (s: string) => { const n = Number(String(s).replace(/[^0-9.]/g, "")); return s.trim() === "" || !isFinite(n) ? null : n; };
 
 function decodeHash(): Record<string, unknown> | null {
@@ -24,7 +24,7 @@ function decodeHash(): Record<string, unknown> | null {
   } catch { return null; }
 }
 
-export function CheckForm({ initialUrl, initialTitle, risk, findings }: Props) {
+export function CheckForm({ initialUrl, initialTitle, risk, findings, canSave = true }: Props) {
   const router = useRouter();
   const [f, setF] = useState({ url: initialUrl, title: initialTitle, price: "", rating: "", positiveRate: "", reviewCount: "", sellerPositive: "", reviewsText: "" });
   const [cat, setCat] = useState<CatKey>(initialTitle ? guessCategory(initialTitle) : "other");
@@ -72,6 +72,7 @@ export function CheckForm({ initialUrl, initialTitle, risk, findings }: Props) {
   async function submit(e?: React.FormEvent) {
     e?.preventDefault();
     setTouched(true);
+    if (!canSave) { setError("검사표 저장·공유는 준비 중이에요. 위 점수는 그대로 참고하세요."); return; }
     if (!canSubmit) { setError(f.title.trim().length < 2 ? "상품 이름을 적어 주세요." : "빨간색으로 표시된 칸을 고쳐 주세요."); return; }
     setBusy(true); setError("");
     try {
@@ -157,14 +158,15 @@ export function CheckForm({ initialUrl, initialTitle, risk, findings }: Props) {
       <aside className="checkside" aria-label="실시간 검사표">
         <Tag title={f.title} total={s.total} verdict={s.verdict} parts={s.parts} platform={plat.name || undefined} cat={`${CATS[cat]} · 위험 ${RISK_LABEL[level]}`} thin={s.thin} live />
         {error ? <p className="err" role="alert" style={{ marginTop: 16 }}>{error}</p> : null}
-        <button className="btn btn-primary btn-block" type="submit" style={{ marginTop: 18 }} disabled={busy} aria-busy={busy}>{busy ? "검사표 만드는 중…" : "검사표 저장하고 공유하기"}</button>
+        {canSave ? <button className="btn btn-primary btn-block" type="submit" style={{ marginTop: 18 }} disabled={busy} aria-busy={busy}>{busy ? "검사표 만드는 중…" : "검사표 저장하고 공유하기"}</button>
+          : <p className="callout" style={{ marginTop: 18 }} role="note"><IInfo /><span>점수는 입력하는 대로 바로 계산돼요. 검사표 저장·공유 링크는 준비 중이에요.</span></p>}
         <p className="small" style={{ textAlign: "center" }}>점수는 참고용이에요. <Link href="/how">계산 방법 보기</Link></p>
       </aside>
 
       <div className="livebar" aria-hidden="false">
         <ScoreChip total={s.total} verdict={s.verdict} />
         <div style={{ flex: 1, lineHeight: 1.3 }}><b style={{ fontSize: 15 }}>지금 {s.total}점 · {s.verdict}</b><div className="small">{s.thin ? "후기를 더 넣으면 정확해져요" : "후기 근거 충분"}</div></div>
-        <button className="btn btn-primary btn-sm" type="submit" disabled={busy}>{busy ? "저장 중…" : "저장"}</button>
+        {canSave ? <button className="btn btn-primary btn-sm" type="submit" disabled={busy}>{busy ? "저장 중…" : "저장"}</button> : <span className="pill">저장 준비 중</span>}
       </div>
     </form>
   );

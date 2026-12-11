@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ScoreChip";
 import { IBox } from "@/components/Icons";
-import { listPublic, listProducts } from "@/lib/repo";
+import { listPublic, listProducts, canStore } from "@/lib/repo";
 import { CATS } from "@/lib/categories";
 
 export const metadata: Metadata = { title: "검사된 상품", description: "쇼시 사용자들이 검사하고 공유한 직구 상품 점수 목록이에요." };
@@ -34,7 +34,7 @@ export default async function List({ searchParams }: { searchParams: Promise<{ v
             {checks.map((c) => <ProductCard key={c.slug} href={`/c/${c.slug}`} title={c.title} total={c.total} verdict={c.verdict} meta={<><span className="pill">{c.platform}</span><span className="small">{CATS[c.cat]}</span>{c.thin ? <span className="small">· 근거 부족</span> : null}</>} />)}
           </div>
         ) : (
-          <div className="empty" style={{ marginTop: 24 }}><IBox /><p className="h3">{verdict ? `${verdict} 판정을 받은 상품이 아직 없어요` : "아직 공유된 검사가 없어요"}</p><p className="muted" style={{ margin: "6px 0 18px" }}>검사하고 목록에 공유하면 여기에 나와요.</p><Link className="btn btn-primary" href="/check">검사하기</Link></div>
+          <div className="empty" style={{ marginTop: 24 }}><IBox /><p className="h3">{!canStore() ? "검사 공유는 준비 중이에요" : verdict ? `${verdict} 판정을 받은 상품이 아직 없어요` : "아직 공유된 검사가 없어요"}</p><p className="muted" style={{ margin: "6px 0 18px" }}>{canStore() ? "검사하고 목록에 공유하면 여기에 나와요." : "공유가 열리면 사람들이 검사한 상품이 여기에 모여요."}</p><Link className="btn btn-primary" href="/check">검사하기</Link></div>
         )}
       </div>
     </section>

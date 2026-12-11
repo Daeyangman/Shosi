@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "내 검사", robots: { index: false 
 export const dynamic = "force-dynamic";
 
 export default async function Me() {
-  if (!hasAuth()) return <section className="band"><div className="wrap prose"><h1 className="h2">내 검사</h1><p>로그인 기능은 Supabase를 연결하면 켜져요. 지금은 검사표 링크로 결과를 다시 볼 수 있어요.</p></div></section>;
+  if (!hasAuth()) return <section className="band"><div className="wrap prose"><h1 className="h2">내 검사</h1><p>로그인은 준비 중이에요. 열리면 내가 한 검사가 여기에 모여요.</p></div></section>;
   const viewer = await getViewer();
   if (!viewer) redirect("/login?next=/me");
   const mine = await listMine(viewer.id);

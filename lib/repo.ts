@@ -20,6 +20,8 @@ export function storageMode(): "db" | "memory" | "none" {
   if (adminClient()) return "db";
   return env.allowMemory ? "memory" : "none";
 }
+/** 검사표를 저장·공유할 수 있는지. Supabase 연결 전 공개 미리보기에서는 false. */
+export const canStore = () => storageMode() !== "none";
 export class StorageUnavailable extends Error {}
 const need = () => { const m = storageMode(); if (m === "none") throw new StorageUnavailable("DB 연결 전"); return m; };
 

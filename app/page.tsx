@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/ScoreChip";
 import { ICheck, IPuzzle, IShield, ILab, IBox } from "@/components/Icons";
 import { score } from "@/lib/score";
 import { CHINA_SHARE, CATS, PUBLIC, RISK, TOTAL_FAILED, TOTAL_TESTED } from "@/lib/categories";
-import { listPublic } from "@/lib/repo";
+import { listPublic, canStore } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
 
@@ -77,7 +77,7 @@ export default async function Home() {
               {recent.map((c) => <ProductCard key={c.slug} href={`/c/${c.slug}`} title={c.title} total={c.total} verdict={c.verdict} meta={<><span className="pill">{c.platform}</span><span className="small">{CATS[c.cat]}</span></>} />)}
             </div>
           ) : (
-            <div className="empty"><IBox /><p className="h3">아직 공유된 검사가 없어요</p><p className="muted" style={{ margin: "6px 0 18px" }}>첫 검사를 목록에 올리면 다른 사람에게도 도움이 돼요.</p><Link className="btn btn-primary" href="/check">첫 검사 하기</Link></div>
+            <div className="empty"><IBox /><p className="h3">{canStore() ? "아직 공유된 검사가 없어요" : "검사 공유는 준비 중이에요"}</p><p className="muted" style={{ margin: "6px 0 18px" }}>{canStore() ? "첫 검사를 목록에 올리면 다른 사람에게도 도움이 돼요." : "지금은 점수 계산만 바로 해 볼 수 있어요."}</p><Link className="btn btn-primary" href="/check">{canStore() ? "첫 검사 하기" : "점수 계산해 보기"}</Link></div>
           )}
         </div>
       </section>

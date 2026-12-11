@@ -288,3 +288,6 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 @media (max-width: 979px) { .checkgrid { padding-bottom: 80px } }
 .desk-blk { display: none }
 @media (min-width: 980px) { .desk-blk { display: block } }
+
+/* Supabase 연결 전 공개 미리보기 안내 */
+.preview-bar { background: var(--tag-soft); color: var(--ink); font-size: 14px; line-height: 1.45; padding: 9px 0; border-bottom: 1px solid var(--line) }

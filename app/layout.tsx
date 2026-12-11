@@ -7,6 +7,7 @@ import { TopNav, TabBar } from "@/components/Nav";
 import { Boot, ToastProvider } from "@/components/Client";
 import { env } from "@/lib/env";
 import { getViewer } from "@/lib/supabase/server";
+import { canStore } from "@/lib/repo";
 
 const pre = localFont({
   src: [
@@ -50,6 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
           </header>
+          {canStore() ? null : <div className="preview-bar" role="status"><div className="wrap">미리보기 버전이에요. 점수 계산과 공공 검사 결과는 바로 쓸 수 있고, 로그인과 검사표 저장·공유는 준비 중이에요.</div></div>}
           <main id="main">{children}</main>
           <footer className="foot">
             <div className="wrap">
