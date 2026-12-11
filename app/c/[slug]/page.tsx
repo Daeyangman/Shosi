@@ -84,7 +84,7 @@ export default async function Result({ params }: P) {
                   {DEFECT_KEYS.map((k) => { const n = c.reviews.counts?.[k] || 0; return <div key={k}><span>{DEFECTS[k][0]}</span><span className="t"><i className={n ? "hot" : ""} style={{ width: `${(n / maxDef) * 100}%` }} /></span><em className="num">{n}</em></div>; })}
                 </div>
                 {c.reviews.summary ? <p className="muted" style={{ margin: "14px 0 0" }}>{c.reviews.summary}</p> : null}
-                <p className="small" style={{ margin: "10px 0 0" }}>{c.reviews.method === "claude" ? "AI가 후기를 읽고 센 숫자예요." : "낱말로 센 숫자라 '냄새 안 나요'도 셀 수 있어요."} 후기 원문은 저장하지 않았어요.</p>
+                <p className="small" style={{ margin: "10px 0 0" }}>{c.reviews.method === "claude" ? "후기 문장을 읽고 센 숫자예요." : "낱말로 센 숫자라 '냄새 안 나요'도 셀 수 있어요."} 후기 원문은 저장하지 않았어요.</p>
               </>
             ) : <div className="callout" style={{ marginTop: 12 }}><IInfo /><span>후기를 넣지 않아서 후기 결함 점수가 0점이에요. 다시 검사하면 점수가 크게 오를 수 있어요.</span></div>}
           </div>

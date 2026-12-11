@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Tag } from "@/components/Tag";
 import { ProductCard } from "@/components/ScoreChip";
-import { ICheck, IPuzzle, IShield, ILab, IBox } from "@/components/Icons";
 import { score } from "@/lib/score";
-import { CHINA_SHARE, CATS, PUBLIC, RISK, TOTAL_FAILED, TOTAL_TESTED } from "@/lib/categories";
-import { listPublic, canStore } from "@/lib/repo";
+import { CHINA_SHARE, CATS, PUBLIC, RISK, ROUND, TOTAL_FAILED, TOTAL_TESTED } from "@/lib/categories";
+import { listPublic } from "@/lib/repo";
 
 export const dynamic = "force-dynamic";
 
 const sample = score({ rating: 4.7, review_count: 3200, seller_positive: 97.5, kc_confirmed: true }, { analyzed: 60, defect_reviews: 3 }, RISK.electronics.level);
 const kca = PUBLIC.recalls_kca_2024;
+const worst = PUBLIC.findings.filter((f) => f.x).sort((a, b) => (b.x || 0) - (a.x || 0)).slice(0, 5);
+const ym = (d: string) => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월`;
 
 export default async function Home() {
   const recent = await listPublic({ limit: 6 }).catch(() => []);
@@ -25,9 +26,7 @@ export default async function Home() {
               <input id="home-url" name="url" type="url" inputMode="url" placeholder="상품 링크 붙여 넣기" autoComplete="off" />
               <button className="btn btn-tag" type="submit">검사 시작</button>
             </form>
-            <div className="trust">
-              <span><ICheck />점수 기준 전부 공개</span><span><ICheck />후기 원문은 저장하지 않아요</span><span><ICheck />로그인 없이 검사</span>
-            </div>
+            <p className="small" style={{ marginTop: 14 }}>로그인 없이 쓸 수 있고, 붙여 넣은 후기 원문은 저장하지 않아요.</p>
           </div>
           <div className="hero-tag">
             <Tag title="USB-C 65W 고속 충전기" total={sample.total} verdict={sample.verdict} parts={sample.parts} platform="알리익스프레스" cat="전자·충전기 · KC 표시 확인" sample animate />
@@ -50,37 +49,44 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band" aria-labelledby="how-h">
+      <section className="band" aria-labelledby="worst-h">
         <div className="wrap">
-          <h2 id="how-h" className="h2">이렇게 검사해요</h2>
-          <div className="steps" style={{ marginTop: 28 }}>
-            <div className="step"><h3 className="h3">링크를 붙여 넣어요</h3><p>보고 있는 상품 링크를 넣으면 쇼핑몰과 카테고리를 알아봐요. 크롬 확장을 쓰면 버튼 한 번이면 돼요.</p></div>
-            <div className="step"><h3 className="h3">평점과 후기를 확인해요</h3><p>평점·후기 수·판매자 평가를 넣고 후기를 붙여 넣으면 냄새, 파손, 발열 같은 결함 후기를 세요.</p></div>
-            <div className="step"><h3 className="h3">공공 검사 결과와 맞춰 봐요</h3><p>같은 카테고리에서 유해물질이 나온 적이 있는지, KC 표시가 있는지에 따라 안전 점수가 달라져요.</p></div>
-          </div>
-          <div className="grid-3" style={{ marginTop: 36 }}>
-            <div className="panel-soft"><IShield style={{ width: 28, height: 28 }} /><h3 className="h3" style={{ marginTop: 12 }}>판매자가 아니라서 공정해요</h3><p className="muted" style={{ margin: "6px 0 0" }}>쇼시는 상품을 팔지 않아요. 점수 계산식은 <Link href="/how">점수 기준</Link>에 모두 적어 두었어요.</p></div>
-            <div className="panel-soft"><ILab style={{ width: 28, height: 28 }} /><h3 className="h3" style={{ marginTop: 12 }}>공공 검사 결과가 근거예요</h3><p className="muted" style={{ margin: "6px 0 0" }}>서울시 안전성 검사와 한국소비자원 판매 차단 자료를 출처와 함께 보여 드려요.</p></div>
-            <div className="panel-soft"><IPuzzle style={{ width: 28, height: 28 }} /><h3 className="h3" style={{ marginTop: 12 }}>보던 페이지에서 바로</h3><p className="muted" style={{ margin: "6px 0 0" }}><Link href="/extension">크롬 확장</Link>을 누르면 지금 보는 상품의 평점과 후기를 채워서 검사 화면을 열어요.</p></div>
-          </div>
+          <h2 id="worst-h" className="h2">최근 검사에서 기준을 가장 크게 넘은 상품</h2>
+          <p className="muted" style={{ margin: "8px 0 20px", maxWidth: 640 }}>모두 알리·테무·쉬인에서 실제로 팔리던 상품이에요. 같은 종류를 사려는 중이라면 검사표에서 안전 점수가 낮게 나와요.</p>
+          <ol className="worst">
+            {worst.map((f, i) => (
+              <li key={i}>
+                <b className="num">{(f.x || 0).toLocaleString("ko-KR")}배</b>
+                <div><p className="h3" style={{ margin: 0 }}>{f.item}</p><p className="muted" style={{ margin: "2px 0 0" }}>{f.what}</p></div>
+                <span className="small">{ROUND[f.round] ? `${ROUND[f.round].agency} · ${ym(ROUND[f.round].date)}` : CATS[f.cat]}</span>
+              </li>
+            ))}
+          </ol>
+          <p style={{ margin: "16px 0 0", fontSize: 14 }}><Link href="/radar" style={{ fontWeight: 700 }}>공개된 사례 {PUBLIC.findings.length}건 모두 보기 →</Link></p>
         </div>
       </section>
 
-      <section className="band band-surface" aria-labelledby="recent-h">
-        <div className="wrap">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
-            <h2 id="recent-h" className="h2">최근 검사된 상품</h2>
-            <Link href="/list" className="btn btn-ghost btn-sm">전체 보기</Link>
-          </div>
-          {recent.length ? (
+      <section className="band band-surface" aria-labelledby="how-h">
+        <div className="wrap" style={{ maxWidth: 760 }}>
+          <h2 id="how-h" className="h2">점수는 네 가지를 더해요</h2>
+          <p style={{ margin: "12px 0 0" }}>평점과 후기 수 35점, 후기에 나온 냄새·파손·발열 같은 결함 35점, 같은 종류 상품의 공공 검사 결과 20점, 판매자 평가 10점이에요. 80점을 넘어도 결함 후기가 많거나 안전 점수가 낮으면 통과로 보지 않아요.</p>
+          <p className="muted" style={{ margin: "12px 0 0" }}>쇼시는 상품을 팔지 않고, 제휴 링크가 붙어도 점수는 그대로예요. 계산식은 <Link href="/how">점수 기준</Link>에 전부 적어 두었어요. 보던 상품 페이지에서 바로 검사하려면 <Link href="/extension">크롬 확장</Link>을 쓰면 돼요.</p>
+        </div>
+      </section>
+
+      {recent.length > 0 && (
+        <section className="band" aria-labelledby="recent-h">
+          <div className="wrap">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
+              <h2 id="recent-h" className="h2">최근 검사된 상품</h2>
+              <Link href="/list" className="btn btn-ghost btn-sm">전체 보기</Link>
+            </div>
             <div className="plist">
               {recent.map((c) => <ProductCard key={c.slug} href={`/c/${c.slug}`} title={c.title} total={c.total} verdict={c.verdict} meta={<><span className="pill">{c.platform}</span><span className="small">{CATS[c.cat]}</span></>} />)}
             </div>
-          ) : (
-            <div className="empty"><IBox /><p className="h3">{canStore() ? "아직 공유된 검사가 없어요" : "검사 공유는 준비 중이에요"}</p><p className="muted" style={{ margin: "6px 0 18px" }}>{canStore() ? "첫 검사를 목록에 올리면 다른 사람에게도 도움이 돼요." : "지금은 점수 계산만 바로 해 볼 수 있어요."}</p><Link className="btn btn-primary" href="/check">{canStore() ? "첫 검사 하기" : "점수 계산해 보기"}</Link></div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </>
   );
 }

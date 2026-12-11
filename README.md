@@ -55,7 +55,8 @@ npm run preview              # Cloudflare Workers 런타임(workerd)으로 로�
 ### 지금 공개된 주소
 - https://shoshi.ha862531.workers.dev (Cloudflare Workers, 무료 플랜)
 - Cloudflare 빌드 변수: `NEXT_PUBLIC_SITE_URL=https://shoshi.ha862531.workers.dev`
-- Supabase를 연결하기 전이라 점수 계산과 공공 검사 결과만 쓸 수 있고, 로그인과 검사표 저장·공유는 '준비 중'으로 보여요.
+- Supabase 프로젝트 `shoshi`(서울 리전)를 만들고 `supabase/migrations` 세 파일을 적용했어요. 빌드 변수에 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`(publishable 키)를 넣었어요.
+- 남은 일: Cloudflare 런타임 비밀값 `SUPABASE_SERVICE_ROLE_KEY`, Supabase Auth의 Site URL·Redirect URL, 로그인 메일용 SMTP 설정.
 
 ### 2. Supabase (10분)
 1. supabase.com에서 새 프로젝트를 만들어요. 지역은 **Northeast Asia (Seoul)** 권장.

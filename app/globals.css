@@ -291,3 +291,9 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 
 /* Supabase 연결 전 공개 미리보기 안내 */
 .preview-bar { background: var(--tag-soft); color: var(--ink); font-size: 14px; line-height: 1.45; padding: 9px 0; border-bottom: 1px solid var(--line) }
+
+/* ---------- worst list ---------- */
+.worst { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.worst li { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line) }
+.worst li > b { font-size: 22px; color: var(--fail) }
+@media (max-width: 640px) { .worst li { grid-template-columns: 76px 1fr } .worst li > span { grid-column: 2 } }

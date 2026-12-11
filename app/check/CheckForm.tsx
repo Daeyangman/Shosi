@@ -139,7 +139,7 @@ export function CheckForm({ initialUrl, initialTitle, risk, findings, canSave = 
               {rv.analyzed ? <span className="pill num">결함 후기 {rv.defect_reviews}개 ({Math.round((rv.defect_reviews / rv.analyzed) * 100)}%)</span> : null}
               {reviewLines > 0 && reviewLines < 20 ? <span className="pill" style={{ color: "var(--cond)" }}>20개 이상이면 더 정확해요</span> : null}
             </div>
-            <label className="check"><input type="checkbox" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} /><span><b>AI로 후기 다시 읽기</b><small>"냄새 안 나요" 같은 부정 표현까지 구분해요. 저장할 때 서버에서 한 번 더 계산해요.</small></span></label>
+            <label className="check"><input type="checkbox" checked={useAi} onChange={(e) => setUseAi(e.target.checked)} /><span><b>후기 문장까지 읽기</b><small>"냄새 안 나요" 같은 부정 표현까지 구분해요. 켜면 저장할 때 후기를 Anthropic의 Claude로 보내 한 번 더 세요.</small></span></label>
           </div>
 
           <div className="sect">
