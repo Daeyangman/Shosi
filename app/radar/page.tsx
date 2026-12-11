@@ -15,7 +15,7 @@ export default function Radar() {
       <section className="band" style={{ paddingTop: 28 }}>
         <div className="wrap">
           <span className="eyebrow">공공 검사 결과</span>
-          <h1 className="h2">어린이 용품과 전자제품이 가장 위험했어요</h1>
+          <h1 className="h2">어린이 용품에서 가장 많이 걸렸어요</h1>
           <p className="lead">서울시가 {PUBLIC.rounds.length}차례에 걸쳐 직구 상품 {TOTAL_TESTED}개를 사서 검사했고, {TOTAL_FAILED}개가 기준을 넘거나 부적합이었어요.</p>
           <div className="stats" style={{ marginTop: 24, maxWidth: 560 }}>
             <div><b className="num">{TOTAL_TESTED}</b><span>서울시가 검사한 상품</span></div>
@@ -68,7 +68,7 @@ export default function Radar() {
           <div className="sec-h"><h2 id="round-h" className="h3">검사 차수</h2></div>
           <table className="parts-tbl">
             <tbody>{rounds.map((r) => (
-              <tr key={r.id}><td className="num">{ym(r.date)}</td><td>{r.scope}<div className="small">{r.agency}{r.sources?.[0] ? <> · <a href={r.sources[0].url} target="_blank" rel="noopener noreferrer">보도자료</a></> : null}</div></td><td className="num">{r.failed}/{r.tested}</td></tr>
+              <tr key={r.id}><td className="num">{ym(r.date)}</td><td>{r.scope}<div className="small">{r.agency}{r.sources?.[0] ? <> · <a href={r.sources[0].url} target="_blank" rel="noopener noreferrer">출처</a></> : null}</div></td><td className="num">{r.failed}/{r.tested}</td></tr>
             ))}</tbody>
           </table>
           <p className="sec-note">오른쪽 숫자는 부적합 수 / 검사한 상품 수예요.</p>

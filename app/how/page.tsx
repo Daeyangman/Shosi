@@ -13,6 +13,7 @@ export default function How() {
   return (
     <section className="band" style={{ paddingTop: 28 }}>
       <div className="wrap">
+        <span className="eyebrow">점수 기준</span>
         <h1 className="h2">점수는 이렇게 매겨요</h1>
         <p className="lead">100점 만점에 네 가지를 더해요. 80점이 넘어도 후기 결함이나 안전 점수가 낮으면 통과가 아니에요.</p>
         <table className="parts-tbl" style={{ marginTop: 24, maxWidth: 720 }}>

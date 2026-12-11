@@ -322,3 +322,5 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 .worst .x-mild { color: var(--ink) }
 .worst .src a { color: inherit }
 @media (max-width: 420px) { .toc ol { columns: 1 } }
+.nf-sheet .sheet-score { border-bottom: 0; padding-bottom: 0 }
+.prose .toc + .lsec h2 { border-top: 0; padding-top: 0 }

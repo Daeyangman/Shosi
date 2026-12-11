@@ -26,7 +26,7 @@ export default async function List({ searchParams }: { searchParams: Promise<{ v
           <h1 className="h2">사람들이 검사한 상품</h1>
           <p className="lead">검사하고 목록에 공유한 상품을 점수 높은 순서로 모았어요. 상품을 누르면 검사표가 열려요.</p>
           <nav className="segment" aria-label="판정으로 거르기" style={{ marginTop: 24 }}>
-            {tabs.map(([k, t, n]) => <Link key={k} href={k ? `/list?v=${encodeURIComponent(k)}` : "/list"} aria-current={verdict === k ? "true" : undefined}>{t}<span className="num cnt">{n}</span></Link>)}
+            {tabs.map(([k, t, n]) => <Link key={k} href={k ? `/list?v=${encodeURIComponent(k)}` : "/list"} aria-current={verdict === k ? "true" : undefined}>{t}{canStore() ? <span className="num cnt">{n}</span> : null}</Link>)}
           </nav>
           {checks.length ? (
             <div className="plist">

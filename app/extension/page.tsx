@@ -4,6 +4,7 @@ export const metadata: Metadata = { title: "크롬 확장과 공유", descriptio
 export default function Ext() {
   return (
     <section className="band" style={{ paddingTop: 28 }}><div className="wrap">
+      <span className="eyebrow">크롬 확장</span>
       <h1 className="h2">보던 페이지에서 바로 검사하기</h1>
       <p className="lead">버튼을 누른 그 순간 화면에 있는 평점·후기만 읽어서 검사 화면에 채워요. 쇼시 서버로는 아무것도 보내지 않고, 검사 화면에서 저장을 눌러야 보내져요.</p>
       <div className="grid-3" style={{ marginTop: 28 }}>
