@@ -387,3 +387,4 @@ main { min-height: 60vh; padding-bottom: calc(var(--tabbar) + 24px + env(safe-ar
 .sheet-id .sheet-title { margin: 0 }
 .sheet-id .art { border-radius: 10px }
 .sheet-id .art svg { padding: 8% }
+@media (max-width: 899px) { .feature-art { aspect-ratio: 16 / 9 } .feature-art svg { padding: 6% 30% } .hero2 { gap: 22px } }
